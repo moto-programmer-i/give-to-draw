@@ -1,0 +1,6 @@
+﻿temp
+for-upload
+
+# リンクはいつでも含める
+!*.url
+!*.desktop
