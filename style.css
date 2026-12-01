@@ -15,6 +15,9 @@ body {
     height: 100%;
     overflow: hidden;
     background-color: green;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 div {
@@ -37,14 +40,34 @@ div {
 .card.hold {
     outline: grey solid 10px;
 }
+.card.back {
+    background-color: pink;
+    box-shadow: inset 0px 0px 0px 10px white;
+}
 
 #message {
-    position: fixed;
-    top: 0px;
-    left:0px;
     width: 100vw;
     color: white;
-    background-color: rgba(0, 100, 100, 0.5);
-    order: 10;
+    background-color: rgba(0, 100, 100, 0.9);
     font-size: xx-large;
+}
+
+.ui-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1ex;
+}
+
+button {
+    width: 80%;
+    font-size: xx-large;
+    font-weight: bolder;
+    border-radius: 10px;
+    color: white;
+    background-color: blue;
+    /* 
+    https://saruwakakun.com/html-css/basic/box-shadow
+    左右のずれ 上下のずれ ぼかし 広がり 色 内側指定 */
+    box-shadow: 2px 2px 4px 4px black;
 }
