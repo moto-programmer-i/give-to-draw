@@ -33,3 +33,18 @@ div {
     line-height: var(--card-height);
     background-color: white;
 }
+
+.card.hold {
+    outline: grey solid 10px;
+}
+
+#message {
+    position: fixed;
+    top: 0px;
+    left:0px;
+    width: 100vw;
+    color: white;
+    background-color: rgba(0, 100, 100, 0.5);
+    order: 10;
+    font-size: xx-large;
+}

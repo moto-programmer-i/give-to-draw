@@ -1,5 +1,9 @@
-const playerCards = document.getElementById("player-cards");
+import { initCards } from "./cards.js";
 
-for(let i = 0; i < playerCards.childElementCount; ++i) {
-    playerCards.children[i].textContent = 10;
-}
+const message = document.getElementById("message");
+
+
+initCards();
+
+
+message.textContent = "Select cards to hold."
