@@ -1,6 +1,6 @@
 :root {
-    --card-height: 2rem;
-    font-size: 15vw;
+    --card-height: 30vh;
+    font-size: 15vh;
     font-family: serif;
     font-weight: bolder;
 }
