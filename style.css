@@ -35,14 +35,19 @@ div {
     height: var(--card-height);
     line-height: var(--card-height);
     background-color: white;
+    position: relative;
 }
-
 .card.hold {
     outline: grey solid 10px;
 }
 .card.back {
     background-color: pink;
     box-shadow: inset 0px 0px 0px 10px white;
+}
+.card .card {
+    position: absolute;
+    top: 0;
+    visibility: hidden;
 }
 
 #message {
@@ -70,4 +75,15 @@ button {
     https://saruwakakun.com/html-css/basic/box-shadow
     左右のずれ 上下のずれ ぼかし 広がり 色 内側指定 */
     box-shadow: 2px 2px 4px 4px black;
+}
+
+/* プレイヤー → CPU */
+@keyframes give {
+    to {
+    transform:translateY(-30vh);
+    visibility: hidden;
+    }
+}
+.give {
+  animation: give 0.3s linear forwards;
 }
