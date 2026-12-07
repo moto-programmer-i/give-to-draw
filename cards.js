@@ -17,6 +17,8 @@ const CARD_NUMBER_MIN = 10;
  */
 const playerCardPositions = [];
 
+const drawButton = document.getElementById("draw");
+
 export class Card {
     /**
      * @type {HTMLElement}
@@ -53,7 +55,6 @@ export class Card {
 
     give() {
         setVisibility(this.#card, true);
-        this.#card.classList.remove(DRAW_CLASS);
         this.#card.classList.add(GIVE_CLASS);
     }
 
@@ -77,8 +78,18 @@ export class CardPosition {
         cards[CARD_INDEX].addEventListener("click", (ev => {
             ev.target.classList.toggle(HOLD_CLASS);
         }));
+        
+        // アニメーション終了時にクラスを削除
+        cards[CARD_INDEX].addEventListener("animationend", (ev => {
+            ev.target.classList.remove(DRAW_CLASS);
+        }));
+        
 
-        this.#cardToGive = new Card(cards[TO_GIVE_INDEX]);        
+        this.#cardToGive = new Card(cards[TO_GIVE_INDEX]);
+        // アニメーション終了時にクラスを削除
+        cards[TO_GIVE_INDEX].addEventListener("animationend", (ev => {
+            ev.target.classList.remove(GIVE_CLASS);
+        }));
     }
 
     setNumber(num) {
@@ -113,7 +124,10 @@ export function drawCards() {
             continue;
         }
         position.draw();
-        return;
     }
 
 }
+
+drawButton.addEventListener("click", ev => {
+    drawCards();
+});
