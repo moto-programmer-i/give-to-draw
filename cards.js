@@ -1,43 +1,40 @@
 import { setVisibility } from "./dom-utils.js";
 
+const CARD_POSITION_CLASS = "card-position";
 const CARD_CLASS = "card";
 const HOLD_CLASS = "hold";
 const GIVE_CLASS = "give";
+const DRAW_CLASS = "draw";
+
+const CARD_INDEX = 0;
+const TO_GIVE_INDEX = 1;
+
+const CARD_NUMBER_RANGE = 3;
+const CARD_NUMBER_MIN = 10;
 
 /**
- * @type {Card[]}
+ * @type {CardPosition[]}
  */
-const playerCards = [];
+const playerCardPositions = [];
 
 export class Card {
     /**
      * @type {HTMLElement}
      */
-    #cardElement;
+    #card;
 
     /**
      * @type {HTMLSpanElement}
      */
     #textSpan;
-    /**
-     * あげるようの一時的に表示されるカード
-     * @type {Card}
-     */
-    #cardToGive;
 
     /**
      * 
-     * @param {HTMLElement} cardElement 
+     * @param {HTMLElement} card
      */
-    constructor(cardElement) {
-        this.#cardElement = cardElement;
-        this.#textSpan = cardElement.getElementsByTagName("span")[0];
-
-        const cardsToGive = cardElement.getElementsByClassName(CARD_CLASS);
-        if (cardsToGive.length <= 0) {
-            return;
-        }
-        this.#cardToGive = new Card(cardsToGive[0]);
+    constructor(card) {
+        this.#card = card;
+        this.#textSpan = card.getElementsByTagName("span")[0];
     }
 
     /**
@@ -45,53 +42,78 @@ export class Card {
      */
     setNumber(num) {
         this.#textSpan.textContent = num;
-        if (this.#cardToGive) {
-            this.#cardToGive.setNumber(num);
-        }
     }
     getNumber() {
         return Number.parseInt(this.#textSpan.textContent);
     }
 
     isHold() {
-        return this.#cardElement.classList.contains(HOLD_CLASS);
+        return this.#card.classList.contains(HOLD_CLASS);
     }
 
-    giveToCPU() {
-        setVisibility(this.#cardToGive.#cardElement, true);
-        this.#cardToGive.#cardElement.classList.add(GIVE_CLASS);
+    give() {
+        setVisibility(this.#card, true);
+        this.#card.classList.remove(DRAW_CLASS);
+        this.#card.classList.add(GIVE_CLASS);
     }
 
     draw() {
-
+        this.setNumber(Math.floor(Math.random() * CARD_NUMBER_RANGE) + CARD_NUMBER_MIN);
+        this.#card.classList.add(DRAW_CLASS);
     }
+}
+
+export class CardPosition {
+    #card;
+    #cardToGive;
+    /**
+     * 
+     * @param {HTMLElement} position 
+     */
+    constructor(position) {
+        const cards = position.getElementsByClassName(CARD_CLASS);
+        this.#card = new Card(cards[CARD_INDEX]);
+        // クリックでホールド切り替え
+        cards[CARD_INDEX].addEventListener("click", (ev => {
+            ev.target.classList.toggle(HOLD_CLASS);
+        }));
+
+        this.#cardToGive = new Card(cards[TO_GIVE_INDEX]);        
+    }
+
+    setNumber(num) {
+        this.#card.setNumber(num);
+        this.#cardToGive.setNumber(num);
+    }
+
+    draw() {
+        this.#cardToGive.give();
+        this.#card.draw();
+    }
+
+    isHold() {
+        return this.#card.isHold();
+    }
+
 }
 
 
 export function initCards() {
-    const playerCardElements = document.querySelectorAll("#player-cards > ." + CARD_CLASS);
-    for(let i = 0; i < playerCardElements.length; ++i) {
-        const playerCard = new Card(playerCardElements[i]);
-        playerCard.setNumber(10 + i);
-        playerCards.push(playerCard);
-
-        // クリックでホールド切り替え
-        playerCardElements[i].addEventListener("click", (ev => {
-            ev.target.classList.toggle(HOLD_CLASS);
-        }));
+    const playerCardPositionElements = document.querySelectorAll("#player-cards > ." + CARD_POSITION_CLASS);
+    for(let i = 0; i < playerCardPositionElements.length; ++i) {
+        const playerCardPosition = new CardPosition(playerCardPositionElements[i]);
+        playerCardPosition.setNumber(10 + i);
+        playerCardPositions.push(playerCardPosition);
     }
-
-    
 }
 
 export function drawCards() {
-    for(let card of playerCards) {
-        if (card.isHold()) {
+    for(let position of playerCardPositions) {
+        if (position.isHold()) {
             continue;
         }
-        card.giveToCPU();
+        position.draw();
         return;
-        card.draw();
     }
 
 }

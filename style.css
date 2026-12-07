@@ -30,12 +30,19 @@ div {
     gap: 10px;
 }
 
-.card {
+.card-position, .card {
     width: 1.5rem;
     height: var(--card-height);
     line-height: var(--card-height);
+}
+
+.card-position {
+    position:relative;
+}
+
+.card {
     background-color: white;
-    position: relative;
+    position: absolute;
 }
 .card.hold {
     outline: grey solid 10px;
@@ -44,9 +51,7 @@ div {
     background-color: pink;
     box-shadow: inset 0px 0px 0px 10px white;
 }
-.card .card {
-    position: absolute;
-    top: 0;
+.card.temp {
     visibility: hidden;
 }
 
@@ -79,11 +84,28 @@ button {
 
 /* プレイヤー → CPU */
 @keyframes give {
+    from {
+        visibility: visible;
+    }
     to {
     transform:translateY(-30vh);
     visibility: hidden;
     }
 }
 .give {
-  animation: give 0.3s linear forwards;
+  animation: give 0.2s ease-out forwards;
 }
+
+/* カードを引く */
+@keyframes draw {
+    from {
+    transform:translateX(100vw);
+    }
+    to {
+        visibility: visible;
+    }
+}
+.draw {
+  animation: draw 0.2s ease-out forwards;
+}
+
