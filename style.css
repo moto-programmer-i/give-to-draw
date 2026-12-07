@@ -91,8 +91,7 @@ button {
         visibility: visible;
     }
     to {
-    transform:translateY(-30vh);
-    visibility: hidden;
+        transform:translateY(-30vh);
     }
 }
 .give {
@@ -102,10 +101,7 @@ button {
 /* カードを引く */
 @keyframes draw {
     from {
-    transform:translateX(100vw);
-    }
-    to {
-        visibility: visible;
+        transform:translateX(100vw);
     }
 }
 .draw {

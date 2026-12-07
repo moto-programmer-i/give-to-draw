@@ -54,7 +54,6 @@ export class Card {
     }
 
     give() {
-        setVisibility(this.#card, true);
         this.#card.classList.add(GIVE_CLASS);
     }
 
