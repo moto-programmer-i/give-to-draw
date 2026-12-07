@@ -93,11 +93,13 @@ export class CardPosition {
 
     setNumber(num) {
         this.#card.setNumber(num);
-        this.#cardToGive.setNumber(num);
     }
 
     draw() {
+        // あげる前に番号の同期
+        this.#cardToGive.setNumber(this.#card.getNumber());
         this.#cardToGive.give();
+
         this.#card.draw();
     }
 
