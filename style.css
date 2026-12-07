@@ -23,6 +23,9 @@ body {
 div {
     text-align: center;
 }
+span {
+    pointer-events: none;
+}
 
 .cards {
     display: flex;
