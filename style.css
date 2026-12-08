@@ -109,7 +109,6 @@ button {
     }
 }
 .give.to-cpu {
-    transform-origin: top right;
     animation: give-to-cpu 0.4s ease-out forwards;
 }
 
