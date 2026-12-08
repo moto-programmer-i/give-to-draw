@@ -5,7 +5,14 @@
 最終的な画面調整はpokiでやる
 
 ---------------------------------
-捨てたカードが相手の手札に加わるポーカー
-    1ペア限定
+捨てたカードが相手の一時山札に加わるポーカー
+    順番は面倒なのでいじれないとする
+    山札を見る機能が必要
+
+
+1ペア限定？
 
 交換は2回まで
+
+remの本来の使い方？
+https://www.pc-koubou.jp/magazine/23912?srsltid=AY6E963nys-frBHCbpV_tbD6kRkNlKvOndsjVjXq7cWnHJ9rMgiOitv7

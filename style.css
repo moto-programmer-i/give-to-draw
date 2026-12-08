@@ -1,8 +1,10 @@
 :root {
     --card-height: 30vh;
+    --card-width: 1.5rem;
     font-size: 15vh;
     font-family: serif;
     font-weight: bolder;
+    --cpu-deck-top: calc(1rem + var(--card-height) / 2);
 }
 
 
@@ -31,10 +33,13 @@ span {
     display: flex;
     justify-content: space-evenly;
     gap: 10px;
+
+    /* 一時カードの移動時、下に行ってしまうのを防ぐため*/
+    flex-direction: row-reverse;
 }
 
 .card-position, .card {
-    width: 1.5rem;
+    width: var(--card-width);
     height: var(--card-height);
     line-height: var(--card-height);
 }
@@ -86,16 +91,26 @@ button {
 }
 
 /* プレイヤー → CPU */
-@keyframes give {
+/* @keyframes from-visible {
+    from {
+        visibility: visible;
+    }
+} */
+
+@keyframes give-to-cpu {
     from {
         visibility: visible;
     }
     to {
-        transform:translateY(-30vh);
+        transform: translate(
+            attr(data-translate-x vw), 
+            calc(-1 * var(--card-height))
+        );
     }
 }
-.give {
-  animation: give 0.2s ease-out forwards;
+.give.to-cpu {
+    transform-origin: top right;
+    animation: give-to-cpu 0.4s ease-out forwards;
 }
 
 /* カードを引く */
@@ -106,5 +121,18 @@ button {
 }
 .draw {
   animation: draw 0.2s ease-out forwards;
+}
+
+.deck {
+    position: fixed;
+    right: 0;
+    width: 6vh;
+    height: 8vh;
+    transform: translateY(-50%);
+    background-color: white;
+}
+
+.cpu-deck {
+    top: var(--cpu-deck-top)
 }
 
