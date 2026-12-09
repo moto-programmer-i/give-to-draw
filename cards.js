@@ -1,4 +1,4 @@
-import { setVisibility } from "./dom-utils.js";
+import { Deck } from "./deck.js";
 
 const CARD_POSITION_CLASS = "card-position";
 const CARD_CLASS = "card";
@@ -9,8 +9,7 @@ const DRAW_CLASS = "draw";
 const CARD_INDEX = 0;
 const TO_GIVE_INDEX = 1;
 
-const CARD_NUMBER_RANGE = 3;
-const CARD_NUMBER_MIN = 10;
+
 
 /**
  * @type {CardPosition[]}
@@ -55,23 +54,45 @@ export class Card {
 
     give() {
         this.#card.classList.add(GIVE_CLASS);
+        
     }
 
     draw() {
-        this.setNumber(Math.floor(Math.random() * CARD_NUMBER_RANGE) + CARD_NUMBER_MIN);
         this.#card.classList.add(DRAW_CLASS);
     }
 }
 
 export class CardPosition {
+    /**
+     * @type {Card}
+     */
     #card;
+    /**
+     * @type {Card}
+     */
     #cardToGive;
+
+
+
+    /**
+     * @type {Deck}
+     */
+    #deck;
+
+    /**
+     * @type {Deck}
+     */
+    #opponentDeck;
     /**
      * 
      * @param {HTMLElement} position 
+     * @param {Deck} deck
+     * @param {Deck} opponentDeck
      */
-    constructor(position) {
+    constructor(position, deck, opponentDeck) {
         const cards = position.getElementsByClassName(CARD_CLASS);
+        this.#deck = deck;
+        this.#opponentDeck = opponentDeck;
         this.#card = new Card(cards[CARD_INDEX]);
         // クリックでホールド切り替え
         cards[CARD_INDEX].addEventListener("click", (ev => {
@@ -97,9 +118,12 @@ export class CardPosition {
 
     draw() {
         // あげる前に番号の同期
-        this.#cardToGive.setNumber(this.#card.getNumber());
+        const numToGive = this.#card.getNumber();
+        this.#cardToGive.setNumber(numToGive);
+        this.#opponentDeck.add(numToGive);
         this.#cardToGive.give();
 
+        this.setNumber(this.#deck.draw());
         this.#card.draw();
     }
 
@@ -110,10 +134,15 @@ export class CardPosition {
 }
 
 
-export function initCards() {
+/**
+ * 
+ * @param {Deck} playerDeck 
+ * @param {Deck} cpuDeck 
+ */
+export function initCards(playerDeck, cpuDeck) {
     const playerCardPositionElements = document.querySelectorAll("#player-cards > ." + CARD_POSITION_CLASS);
     for(let i = 0; i < playerCardPositionElements.length; ++i) {
-        const playerCardPosition = new CardPosition(playerCardPositionElements[i]);
+        const playerCardPosition = new CardPosition(playerCardPositionElements[i], playerDeck, cpuDeck);
         playerCardPosition.setNumber(10 + i);
         playerCardPositions.push(playerCardPosition);
     }

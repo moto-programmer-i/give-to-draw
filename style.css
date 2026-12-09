@@ -127,11 +127,17 @@ button {
     right: 0;
     width: 6vh;
     height: 8vh;
+    font-size: 5vh;
+    text-align: center;
     transform: translateY(-50%);
     background-color: white;
 }
 
 .cpu-deck {
     top: var(--cpu-deck-top)
+}
+.player-deck {
+    display: none;
+    /* top: var(--cpu-deck-top) */
 }
 
